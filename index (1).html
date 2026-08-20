@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jairo Careers | Job Application</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            color: #222;
+        }
+
+
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #111;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 13px;
+            font-weight: normal;
+            color: #ccc;
+        }
+
+        nav .links {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 450px;
+            background: #222;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: white;
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .hero-button:hover {
+            background: #ddd;
+        }
+
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+
+        /* =========================
+           JOB CARDS
+        ========================= */
+
+        .jobs {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .job-card h3 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .job-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .job-card strong {
+            color: #111;
+        }
+
+
+        /* =========================
+           APPLICATION SECTION
+        ========================= */
+
+        .application-section {
+            background: #ddd;
+        }
+
+        .paper {
+            max-width: 900px;
+            margin: auto;
+            background: #fffef5;
+            padding: 50px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            border: 1px solid #aaa;
+        }
+
+
+        /* =========================
+           APPLICATION HEADER
+        ========================= */
+
+        .paper-header {
+            text-align: center;
+            border-bottom: 2px solid black;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .paper-header h2 {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+            font-size: 32px;
+        }
+
+        .paper-header p {
+            color: #555;
+        }
+
+
+        /* =========================
+           PHOTO AREA
+        ========================= */
+
+        .application-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .application-intro {
+            flex: 1;
+            line-height: 1.7;
+        }
+
+        .photo-box {
+            width: 170px;
+            height: 215px;
+            background: white;
+            border: 2px solid black;
+            padding: 10px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 135px;
+            object-fit: cover;
+            display: none;
+            border: 1px solid #777;
+        }
+
+        .photo-text {
+            font-weight: bold;
+            font-size: 14px;
+            margin: 25px 0 10px;
+        }
+
+        .photo-box input {
+            width: 100%;
+            font-size: 11px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 7px;
+
+            border: 1px solid #999;
+
+            background: white;
+
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+
+        /* =========================
+           CHECKBOXES
+        ========================= */
+
+        .checkbox-group {
+            margin-top: 10px;
+            line-height: 2.2;
+        }
+
+        .checkbox-group label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 15px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+
+        /* =========================
+           SUBMIT BUTTON
+        ========================= */
+
+        .submit-button {
+
+            margin-top: 25px;
+
+            padding: 14px 30px;
+
+            background: #111;
+
+            color: white;
+
+            border: none;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #444;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #111;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 5px;
+            color: #ccc;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav .links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .application-top {
+                flex-direction: column;
+            }
+
+            .photo-box {
+                margin: auto;
+            }
+
+            .paper {
+                padding: 25px;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+
+            JAIRO CAREERS
+
+            <span>
+                Job Application Portal
+            </span>
+
+        </div>
+
+
+        <div class="links">
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#jobs">
+                Jobs
+            </a>
+
+            <a href="#application">
+                Apply
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Build Your Future
+            </h1>
+
+            <p>
+                Welcome to Jairo Careers.
+                Explore our available positions
+                and submit your application today.
+            </p>
+
+            <a
+                class="hero-button"
+                href="#application"
+            >
+                APPLY NOW
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         AVAILABLE JOBS
+    ========================= -->
+
+    <section id="jobs">
+
+        <div class="section-title">
+
+            <h2>
+                Available Jobs
+            </h2>
+
+            <p>
+                Choose the position that best
+                matches your skills.
+            </p>
+
+        </div>
+
+
+        <div class="jobs">
+
+
+            <div class="job-card">
+
+                <h3>
+                    Sales Assistant
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Sales
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    Entry-level position.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Computer Assistant
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    IT
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    Entry-level position.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Customer Service
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Customer Service
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    Entry-level position.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Office Assistant
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Administration
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Part-Time
+                </p>
+
+                <p>
+                    Entry-level position.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Marketing Assistant
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Marketing
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    1 year experience.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Robotics Assistant
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Technology
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Part-Time
+                </p>
+
+                <p>
+                    Basic Arduino and robotics skills.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Team Leader
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Management
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    Leadership and teamwork required.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Manager
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Management
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    Leadership experience preferred.
+                </p>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>
+                    Boss
+                </h3>
+
+                <p>
+                    <strong>Department:</strong>
+                    Executive
+                </p>
+
+                <p>
+                    <strong>Schedule:</strong>
+                    Full-Time
+                </p>
+
+                <p>
+                    Leadership, responsibility, and decision-making.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         APPLICATION SECTION
+    ========================= -->
+
+    <section
+        class="application-section"
+        id="application"
+    >
+
+        <div class="paper">
+
+
+            <div class="paper-header">
+
+                <h2>
+                    JOB APPLICATION FORM
+                </h2>
+
+                <p>
+                    Complete the form below to apply.
+                </p>
+
+            </div>
+
+
+            <!-- PHOTO -->
+
+            <div class="application-top">
+
+
+                <div class="application-intro">
+
+                    <p>
+                        Thank you for your interest
+                        in joining our company.
+                    </p>
+
+                    <p>
+                        Please provide accurate
+                        information.
+                    </p>
+
+                    <p>
+                        Your application will be
+                        reviewed by our recruitment team.
+                    </p>
+
+                </div>
+
+
+                <div class="photo-box">
+
+                    <img
+                        id="preview"
+                        src=""
+                        alt="Applicant Photo"
+                    >
+
+
+                    <p
+                        class="photo-text"
+                        id="photoText"
+                    >
+                        APPLICANT
+                        <br>
+                        PHOTO
+                    </p>
+
+
+                    <input
+                        type="file"
+                        id="photo"
+                        accept="image/*"
+                        onchange="previewPhoto(event)"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 FORM
+            ========================= -->
+
+            <form
+                onsubmit="submitApplication(event)"
+            >
+
+
+                <!-- FULL NAME -->
+
+                <label for="name">
+                    Full Name:
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+
+                <!-- EMAIL -->
+
+                <label for="email">
+                    Email:
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <!-- PASSWORD -->
+
+                <label for="password">
+                    Password:
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+
+                <!-- POSITION -->
+
+                <label for="position">
+                    Position Applying For:
+                </label>
+
+                <select
+                    id="position"
+                    required
+                >
+
+                    <option value="">
+                        -- Select a Position --
+                    </option>
+
+                    <option>
+                        Sales Assistant
+                    </option>
+
+                    <option>
+                        Computer Assistant
+                    </option>
+
+                    <option>
+                        Customer Service Representative
+                    </option>
+
+                    <option>
+                        Office Assistant
+                    </option>
+
+                    <option>
+                        Marketing Assistant
+                    </option>
+
+                    <option>
+                        Robotics Assistant
+                    </option>
+
+                    <option>
+                        Team Leader
+                    </option>
+
+                    <option>
+                        Manager
+                    </option>
+
+                    <option>
+                        Boss
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+
+                <!-- =========================
+                     GENDER
+                ========================= -->
+
+                <label for="gender">
+                    Gender:
+                </label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                >
+
+                    <option value="">
+                        -- Select Gender --
+                    </option>
+
+                    <option>Male</option>
+
+                    <option>Female</option>
+
+                    <option>Non-binary</option>
+
+                    <option>Genderfluid</option>
+
+                    <option>Genderqueer</option>
+
+                    <option>Agender</option>
+
+                    <option>Bigender</option>
+
+                    <option>Demigender</option>
+
+                    <option>Demiboy</option>
+
+                    <option>Demigirl</option>
+
+                    <option>Androgynous</option>
+
+                    <option>Neutrois</option>
+
+                    <option>Genderflux</option>
+
+                    <option>Polygender</option>
+
+                    <option>Omnigender</option>
+
+                    <option>Pangender</option>
+
+                    <option>Third Gender</option>
+
+                    <option>Two-Spirit</option>
+
+                    <option>Questioning</option>
+
+                    <option>Other</option>
+
+                    <option>Prefer not to say</option>
+
+                </select>
+
+
+                <!-- =========================
+                     HOBBIES AND SKILLS
+                ========================= -->
+
+                <label>
+                    Hobbies / Skills:
+                </label>
+
+
+                <div class="checkbox-group">
+
+
+                    <input
+                        type="checkbox"
+                        id="cycling"
+                        name="skills"
+                        value="Cycling"
+                    >
+
+                    <label for="cycling">
+                        Cycling
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="sepak"
+                        name="skills"
+                        value="Sepak Takraw"
+                    >
+
+                    <label for="sepak">
+                        Sepak Takraw
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="sports"
+                        name="skills"
+                        value="Sports"
+                    >
+
+                    <label for="sports">
+                        Sports
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="computer"
+                        name="skills"
+                        value="Computer"
+                    >
+
+                    <label for="computer">
+                        Computer
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="html"
+                        name="skills"
+                        value="HTML"
+                    >
+
+                    <label for="html">
+                        HTML
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="web"
+                        name="skills"
+                        value="Web Development"
+                    >
+
+                    <label for="web">
+                        Web Development
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="programming"
+                        name="skills"
+                        value="Programming"
+                    >
+
+                    <label for="programming">
+                        Programming
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="robotics"
+                        name="skills"
+                        value="Robotics"
+                    >
+
+                    <label for="robotics">
+                        Robotics
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="arduino"
+                        name="skills"
+                        value="Arduino"
+                    >
+
+                    <label for="arduino">
+                        Arduino
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="cooking"
+                        name="skills"
+                        value="Cooking"
+                    >
+
+                    <label for="cooking">
+                        Cooking
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="music"
+                        name="skills"
+                        value="Music"
+                    >
+
+                    <label for="music">
+                        Music
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="arts"
+                        name="skills"
+                        value="Arts and Design"
+                    >
+
+                    <label for="arts">
+                        Arts & Design
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="communication"
+                        name="skills"
+                        value="Communication"
+                    >
+
+                    <label for="communication">
+                        Communication
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="teamwork"
+                        name="skills"
+                        value="Teamwork"
+                    >
+
+                    <label for="teamwork">
+                        Teamwork
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="creativity"
+                        name="skills"
+                        value="Creativity"
+                    >
+
+                    <label for="creativity">
+                        Creativity
+                    </label>
+
+
+                    <input
+                        type="checkbox"
+                        id="problem"
+                        name="skills"
+                        value="Problem Solving"
+                    >
+
+                    <label for="problem">
+                        Problem Solving
+                    </label>
+
+
+                </div>
+
+
+                <!-- =========================
+                     WORK-LIFE QUESTION
+                ========================= -->
+
+                <label for="commitment">
+
+                    Are you willing to make major
+                    personal sacrifices for your job?
+
+                </label>
+
+
+                <select
+                    id="commitment"
+                    name="commitment"
+                    required
+                >
+
+                    <option value="">
+                        -- Select an Answer --
+                    </option>
+
+                    <option>
+                        Yes, I am committed to my work.
+                    </option>
+
+                    <option>
+                        I will maintain a healthy
+                        work-life balance.
+                    </option>
+
+                    <option>
+                        No, my personal well-being
+                        is important too.
+                    </option>
+
+                </select>
+
+
+                <!-- MESSAGE -->
+
+                <label for="message">
+
+                    Message / Comments:
+
+                </label>
+
+
+                <textarea
+                    id="message"
+                    rows="6"
+                    placeholder="Tell us why you want to apply for this job..."
+                ></textarea>
+
+
+                <!-- SUBMIT -->
+
+               <a href="https://docs.google.com/forms/d/e/1FAIpQLSdYWAVKSdyNWsSl-iz53uaUlgURBDCkADY4nGTDxeuQx50gYg/viewform?usp=publish-editor"
+   target="_blank"
+   style="display:inline-block; margin-top:25px; padding:14px 30px; background:#111; color:white; text-decoration:none; font-size:16px; font-weight:bold; cursor:pointer; border-radius:6px;">
+   SUBMIT APPLICATION
+</a>
